@@ -1,7 +1,7 @@
 (function () {
     const USUARIO_CORRETO = "Thiago Rosa";
     const SENHA_CORRETA = "Thiago Rosa 2025@#";
-    const DOC_PATH = ["siteConfig", "thiagoRosa"];
+    const CAMINHO_DB = "siteConfig/thiagoRosa";
 
     const btnAbrir = document.getElementById("btn-abrir-painel-thiago");
     const modalLogin = document.getElementById("modal-login-thiago");
@@ -82,21 +82,20 @@
 
     async function enviarImagemStorage(dataUrl, caminhoStorage) {
         const fb = window.thiagoFirebase;
-        const storageRef = fb.ref(fb.storage, caminhoStorage);
+        const storageRef = fb.stRef(fb.storage, caminhoStorage);
         await fb.uploadString(storageRef, dataUrl, "data_url");
         return await fb.getDownloadURL(storageRef);
     }
 
-    async function carregarDoFirebase() {
+    async function carregarDoRealtimeDB() {
         const fb = window.thiagoFirebase;
         if (!fb) return;
 
         try {
-            const refDoc = fb.doc(fb.db, DOC_PATH[0], DOC_PATH[1]);
-            const snap = await fb.getDoc(refDoc);
+            const snap = await fb.get(fb.dbRef(fb.db, CAMINHO_DB));
             if (!snap.exists()) return;
 
-            const dados = snap.data();
+            const dados = snap.val();
             if (dados.cor) aplicarCor(dados.cor);
 
             if (Array.isArray(dados.textos)) {
@@ -119,11 +118,11 @@
                 });
             }
         } catch (err) {
-            console.warn("Erro ao carregar dados do Firebase:", err);
+            console.warn("Erro ao carregar do Realtime Database:", err);
         }
     }
 
-    async function salvarNoFirebase() {
+    async function salvarNoRealtimeDB() {
         const fb = window.thiagoFirebase;
         if (!fb) {
             alert("Firebase ainda não carregou.");
@@ -138,15 +137,24 @@
             let fotoPerfilUrl = fotoPerfilEl ? fotoPerfilEl.src : null;
 
             if (fotoPerfilPendenteDataUrl) {
-                fotoPerfilUrl = await enviarImagemStorage(fotoPerfilPendenteDataUrl, "thiago-rosa/perfil.jpg");
+                try {
+                    fotoPerfilUrl = await enviarImagemStorage(fotoPerfilPendenteDataUrl, "thiago-rosa/perfil.jpg");
+                } catch (e) {
+                    fotoPerfilUrl = fotoPerfilPendenteDataUrl;
+                }
                 if (fotoPerfilEl) fotoPerfilEl.src = fotoPerfilUrl;
                 fotoPerfilPendenteDataUrl = null;
             }
 
             for (let i = 0; i < fotosEvolucaoPendentes.length; i++) {
                 const item = fotosEvolucaoPendentes[i];
-                const url = await enviarImagemStorage(item.dataUrl, `thiago-rosa/evolucao_${Date.now()}_${i}.jpg`);
-                item.imgEl.src = url;
+                let urlFinal = item.dataUrl;
+                try {
+                    urlFinal = await enviarImagemStorage(item.dataUrl, `thiago-rosa/evolucao_${Date.now()}_${i}.jpg`);
+                } catch (e) {
+                    urlFinal = item.dataUrl;
+                }
+                item.imgEl.src = urlFinal;
                 item.dataUrl = null;
             }
             fotosEvolucaoPendentes.length = 0;
@@ -158,7 +166,7 @@
                     url: img ? img.src : "",
                     legenda: legenda ? legenda.textContent : "Evolução"
                 };
-            }).filter((item) => item.url && !item.url.startsWith("data:"));
+            }).filter((item) => item.url);
 
             const payload = {
                 cor: inputCor ? inputCor.value : "#f59e0b",
@@ -168,12 +176,11 @@
                 atualizadoEm: new Date().toISOString()
             };
 
-            const refDoc = fb.doc(fb.db, DOC_PATH[0], DOC_PATH[1]);
-            await fb.setDoc(refDoc, payload, { merge: true });
-            alert("Alterações salvas no Firebase!");
+            await fb.set(fb.dbRef(fb.db, CAMINHO_DB), payload);
+            alert("OK! Alterações salvas no Realtime Database.");
         } catch (err) {
-            console.error("Erro ao salvar no Firebase:", err);
-            alert("Erro ao salvar. Confira se Firestore e Storage estão ativados e com regras permitidas.");
+            console.error("Erro ao salvar no Realtime Database:", err);
+            alert("Erro ao salvar: " + (err && err.message ? err.message : "verifique as regras do Realtime Database."));
         } finally {
             btnSalvar.disabled = false;
             btnSalvar.textContent = "Salvar Alterações";
@@ -244,14 +251,21 @@
         });
     });
 
-    btnSalvar?.addEventListener("click", salvarNoFirebase);
+    btnSalvar?.addEventListener("click", salvarNoRealtimeDB);
 
     btnResetar?.addEventListener("click", async () => {
         const fb = window.thiagoFirebase;
-        if (!fb || !confirm("Deseja realmente restaurar o padrão original no Firebase?")) return;
-        const refDoc = fb.doc(fb.db, DOC_PATH[0], DOC_PATH[1]);
-        await fb.setDoc(refDoc, { cor: "#f59e0b", textos: null, fotoPerfilUrl: null, extrasEvolucao: [] });
-        window.location.reload();
+        if (!fb || !confirm("Deseja realmente restaurar o padrão original?")) return;
+        btnResetar.disabled = true;
+        try {
+            await fb.set(fb.dbRef(fb.db, CAMINHO_DB), null);
+            alert("OK! Padrão original restaurado.");
+            window.location.reload();
+        } catch (err) {
+            console.error("Erro ao restaurar:", err);
+            alert("Erro ao restaurar: " + (err && err.message ? err.message : "verifique as regras."));
+            btnResetar.disabled = false;
+        }
     });
 
     btnSair?.addEventListener("click", () => {
@@ -259,8 +273,8 @@
     });
 
     if (window.thiagoFirebase) {
-        carregarDoFirebase();
+        carregarDoRealtimeDB();
     } else {
-        window.addEventListener("thiago-firebase-pronto", carregarDoFirebase, { once: true });
+        window.addEventListener("thiago-firebase-pronto", carregarDoRealtimeDB, { once: true });
     }
 })();
