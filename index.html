@@ -457,6 +457,9 @@
         <div class="max-w-7xl mx-auto px-6 text-center mt-12 pt-6 border-t border-dark-800/40 text-slate-600 text-sm font-medium">
             &copy; 2026 Thiago Rosa. Todos os direitos reservados. <br>
             <span class="text-xs mt-3 block text-slate-500/40">Designed by <strong>Kaio Daniel</strong> | Campo Mourão, PR</span>
+            <button id="btn-abrir-painel-thiago" type="button" class="mt-4 text-xs text-slate-600 hover:text-brand-400 transition-colors underline underline-offset-4">
+                Área do Treinador
+            </button>
         </div>
     </footer>
 
@@ -464,6 +467,99 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+    <!-- Modal de Login: Thiago Rosa -->
+    <div id="modal-login-thiago" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 text-slate-100 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black uppercase tracking-wide text-amber-400">Login do Treinador</h3>
+                <button id="btn-fechar-login-thiago" type="button" class="text-slate-400 hover:text-white text-xl">&times;</button>
+            </div>
+            <form id="form-login-thiago" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Usuário</label>
+                    <input id="input-usuario-thiago" type="text" autocomplete="username" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Senha</label>
+                    <input id="input-senha-thiago" type="password" autocomplete="current-password" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
+                </div>
+                <p id="erro-login-thiago" class="text-xs text-red-400 hidden">Usuário ou senha inválidos.</p>
+                <button type="submit" class="w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 text-sm uppercase transition">
+                    Entrar no Painel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Barra de Edição Rápida do Thiago Rosa -->
+    <div id="painel-edicao-thiago" class="fixed bottom-4 left-4 right-4 z-[998] hidden rounded-2xl bg-slate-900/95 border border-amber-500/50 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-black uppercase px-2.5 py-1 rounded-md bg-amber-500 text-slate-950">Modo Edição Ativo</span>
+                <label class="flex items-center gap-2 text-xs font-semibold">
+                    Cor principal:
+                    <input id="cor-destaque-thiago" type="color" value="#f59e0b" class="h-7 w-10 cursor-pointer rounded bg-transparent border-0">
+                </label>
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">
+                    <span>Trocar Foto Principal</span>
+                    <input id="input-foto-perfil-thiago" type="file" accept="image/*" class="hidden">
+                </label>
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">
+                    <span>Adicionar Foto na Evolução</span>
+                    <input id="input-foto-evolucao-thiago" type="file" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="btn-salvar-thiago" type="button" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3.5 py-1.5 text-xs uppercase">
+                    Salvar Alterações
+                </button>
+                <button id="btn-resetar-thiago" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3 py-1.5 text-xs uppercase">
+                    Restaurar Padrão
+                </button>
+                <button id="btn-sair-thiago" type="button" class="rounded-lg bg-red-600/80 hover:bg-red-600 text-white font-bold px-3 py-1.5 text-xs uppercase">
+                    Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCQZw_xWKkPlsp8sEgRuAiEOigsLGTCzR4",
+            authDomain: "thiagorosa-ada8c.firebaseapp.com",
+            projectId: "thiagorosa-ada8c",
+            storageBucket: "thiagorosa-ada8c.firebasestorage.app",
+            messagingSenderId: "35332156112",
+            appId: "1:35332156112:web:fa9494b988d9aaa700ccd5",
+            measurementId: "G-8V0BT57BB9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        window.thiagoFirebase = {
+            app,
+            analytics,
+            db: getFirestore(app),
+            storage: getStorage(app),
+            doc,
+            getDoc,
+            setDoc,
+            ref,
+            uploadString,
+            getDownloadURL
+        };
+
+        window.dispatchEvent(new Event("thiago-firebase-pronto"));
+    </script>
+
     <script src="script.js"></script>
+    <script src="painel-thiago.js"></script>
 </body>
 </html>
