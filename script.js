@@ -1,146 +1,79 @@
 document.addEventListener("DOMContentLoaded", () => {
-
+    
     // ==========================================================================
-    // NAVBAR & BARRA DE PROGRESSO NO SCROLL
+    // CONTROLE DE MENU RESPONSIVO (MOBILE)
     // ==========================================================================
-    const navbar = document.getElementById("navbar");
-    const scrollProgress = document.getElementById("scroll-progress");
-
-    function atualizarScrollUI() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-        if (navbar) {
-            navbar.classList.toggle("scrolled", scrollTop > 24);
-        }
-
-        if (scrollProgress && docHeight > 0) {
-            const pct = Math.min((scrollTop / docHeight) * 100, 100);
-            scrollProgress.style.width = `${pct}%`;
-        }
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    
+    if (menuBtn && mobileMenu && menuIcon) {
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Alterna de forma suave os ícones de hambúrguer e fechar
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars';
+                menuBtn.style.transform = 'rotate(0deg)';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark';
+                menuBtn.style.transform = 'rotate(90deg)';
+            }
+        });
     }
 
-    window.addEventListener("scroll", atualizarScrollUI, { passive: true });
-    atualizarScrollUI();
-
-    // ==========================================================================
-    // MENU MOBILE
-    // ==========================================================================
-    const menuBtn = document.getElementById("menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const menuIcon = document.getElementById("menu-icon");
-
-    function alternarMenuMobile(forcarFechar = false) {
-        if (!menuBtn || !mobileMenu || !menuIcon) return;
-
-        const estaAberto = !mobileMenu.classList.contains("hidden");
-        const abrir = forcarFechar ? false : !estaAberto;
-
-        mobileMenu.classList.toggle("hidden", !abrir);
-        document.body.classList.toggle("overflow-hidden", abrir);
-        menuBtn.setAttribute("aria-expanded", String(abrir));
-        menuIcon.className = abrir ? "fa-solid fa-xmark" : "fa-solid fa-bars";
-        menuBtn.style.transform = abrir ? "rotate(90deg)" : "rotate(0deg)";
-    }
-
-    menuBtn?.addEventListener("click", () => alternarMenuMobile());
-
-    document.querySelectorAll(".mobile-link").forEach((link) => {
-        link.addEventListener("click", () => alternarMenuMobile(true));
-    });
-
-    // ==========================================================================
-    // FAQ INTERATIVO (ANIMAÇÃO SUAVE)
-    // ==========================================================================
-    const faqItems = document.querySelectorAll(".faq-item");
-
-    faqItems.forEach((item) => {
-        const btn = item.querySelector(".faq-btn");
-        if (!btn) return;
-
-        btn.addEventListener("click", () => {
-            const vaiAbrir = !item.classList.contains("open");
-
-            faqItems.forEach((outro) => {
-                outro.classList.remove("open");
-                outro.querySelector(".faq-btn")?.setAttribute("aria-expanded", "false");
-            });
-
-            if (vaiAbrir) {
-                item.classList.add("open");
-                btn.setAttribute("aria-expanded", "true");
+    // Fecha o menu de tela cheia automaticamente ao selecionar qualquer seção interna
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu && menuIcon && menuBtn) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars';
+                menuBtn.style.transform = 'rotate(0deg)';
             }
         });
     });
 
     // ==========================================================================
-    // LIGHTBOX (AMPLIAR FOTOS DA GALERIA E TABELA PRESENCIAL)
+    // SANFONA DE DÚVIDAS (FAQ INTERATIVO)
     // ==========================================================================
-    const lightboxModal = document.getElementById("lightbox-modal");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const lightboxClose = document.getElementById("lightbox-close");
-
-    function abrirLightbox(src, alt) {
-        if (!lightboxModal || !lightboxImg) return;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || "";
-        if (lightboxCaption) lightboxCaption.textContent = alt || "";
-        lightboxModal.classList.remove("hidden");
-        lightboxModal.classList.add("flex");
-        document.body.classList.add("overflow-hidden");
-    }
-
-    function fecharLightbox() {
-        if (!lightboxModal || !lightboxImg) return;
-        lightboxModal.classList.add("hidden");
-        lightboxModal.classList.remove("flex");
-        lightboxImg.src = "";
-        document.body.classList.remove("overflow-hidden");
-    }
-
-    // Delegação para funcionar também com fotos adicionadas pelo painel do Thiago
-    document.addEventListener("click", (e) => {
-        const card = e.target.closest('[data-lightbox="true"]');
-        if (!card) return;
-        const img = card.querySelector("img");
-        if (img && img.src) {
-            abrirLightbox(img.src, img.alt);
-        }
-    });
-
-    lightboxClose?.addEventListener("click", fecharLightbox);
-    lightboxModal?.addEventListener("click", (e) => {
-        if (e.target === lightboxModal) fecharLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            if (lightboxModal && !lightboxModal.classList.contains("hidden")) {
-                fecharLightbox();
-            } else if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
-                alternarMenuMobile(true);
+    const faqBtns = document.querySelectorAll('.faq-btn');
+    faqBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            
+            // Alterna a exibição do bloco de resposta
+            content.classList.toggle('hidden');
+            
+            // Rotaciona o sinal de "+" transformando em "x" de fechamento
+            if (content.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(45deg)';
             }
-        }
+        });
     });
 
     // ==========================================================================
-    // SCROLL REVEAL OTIMIZADO
+    // DETECTOR DE ELEMENTOS EM TELA (SCROLL REVEAL OPTIMIZED)
     // ==========================================================================
-    const elementsToReveal = document.querySelectorAll(".reveal:not(.active)");
+    const observerOptions = {
+        root: null,          // Utiliza a janela principal do navegador como container
+        threshold: 0.12      // Dispara o gatilho quando 12% do elemento surge em tela
+    };
 
-    if ("IntersectionObserver" in window) {
-        const scrollObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08 });
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Deixa de monitorar o elemento uma vez exibido para poupar performance de hardware
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
 
-        elementsToReveal.forEach((el) => scrollObserver.observe(el));
-    } else {
-        elementsToReveal.forEach((el) => el.classList.add("active"));
-    }
+    // Registra todos os blocos com a classe '.reveal' no observador nativo
+    const elementsToReveal = document.querySelectorAll('.reveal');
+    elementsToReveal.forEach(el => scrollObserver.observe(el));
 });
