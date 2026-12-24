@@ -3,488 +3,736 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mentoria Fitness de Alta Performance com Thiago Rosa (CREF: 48153-G PR). Treinos individualizados presenciais e online com aplicativo exclusivo e acompanhamento direto.">
+    <meta property="og:title" content="Thiago Rosa | Mentoria Fitness de Alta Performance">
+    <meta property="og:description" content="Construa um físico de respeito com método, progressão de carga e acompanhamento de perto.">
+    <meta property="og:type" content="website">
     <title>Thiago Rosa | Mentoria Fitness de Alta Performance</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <link rel="stylesheet" href="styles.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Barlow Condensed"', 'sans-serif']
+                    },
                     colors: {
-                        brand: { 400: '#fbbf24', 500: '#f59e0b', 600: '#ea580c' },
-                        dark: { 950: '#020617', 900: '#0f172a', 800: '#1e293b' }
+                        brand: {
+                            300: '#fcd34d',
+                            400: 'var(--brand-400)',
+                            500: 'var(--brand-500)',
+                            600: 'var(--brand-600)'
+                        },
+                        dark: {
+                            950: '#07080b',
+                            900: '#0d1016',
+                            850: '#121620',
+                            800: '#1a202c',
+                            700: '#273041'
+                        }
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="antialiased selection:bg-brand-500 selection:text-white bg-dark-950 text-slate-100">
+<body class="antialiased selection:bg-brand-500 selection:text-dark-950 bg-dark-950 text-slate-100 overflow-x-hidden">
 
-    <nav class="fixed w-full glass-panel z-50 border-b border-dark-800 transition-all duration-300">
+    <!-- Barra de progresso de leitura -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 z-[70] bg-gradient-to-r from-brand-600 via-brand-400 to-brand-300 transition-[width] duration-75"></div>
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 border-b border-transparent">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
-            
-            <a href="#" class="z-20 flex items-center gap-3 group">
-                <img src="assets/img/logo_thiago.png" alt="Logo Thiago Rosa" class="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform duration-300">
-                <span class="text-xl md:text-2xl font-black tracking-tighter text-brand-400 uppercase drop-shadow-lg">THIAGO ROSA</span>
+            <a href="#inicio" class="z-20 flex items-center gap-3 group">
+                <img src="assets/img/logo_thiago.png" alt="Logo Thiago Rosa" class="h-10 md:h-11 w-auto group-hover:scale-105 transition-transform duration-300">
+                <div class="leading-none">
+                    <span class="block font-display text-2xl md:text-[26px] font-black tracking-wide text-white uppercase">
+                        THIAGO <span class="text-brand-400">ROSA</span>
+                    </span>
+                    <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 mt-0.5">Alta Performance</span>
+                </div>
             </a>
 
-            <div class="hidden lg:flex space-x-8 text-sm font-semibold text-slate-300">
-                <a href="#metodo" class="hover:text-white transition-colors duration-200">O Método</a>
-                <a href="#evolucao" class="hover:text-white transition-colors duration-200">Prática</a>
-                <a href="#depoimentos" class="hover:text-white transition-colors duration-200">Resultados</a>
-                <a href="#planos-presencial" class="hover:text-white transition-colors duration-200">Presencial</a>
-                <a href="#planos-online" class="hover:text-white transition-colors duration-200">Online</a>
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#metodo" class="nav-link">O Método</a>
+                <a href="#evolucao" class="nav-link">Prática</a>
+                <a href="#depoimentos" class="nav-link">Resultados</a>
+                <a href="#planos-presencial" class="nav-link">Presencial</a>
+                <a href="#planos-online" class="nav-link">Online</a>
+                <a href="#faq" class="nav-link">Dúvidas</a>
             </div>
 
-            <div class="hidden lg:flex items-center space-x-4">
-                <a href="https://instagram.com/othiagorosatreinador" target="_blank" class="text-slate-400 hover:text-brand-500 text-xl transition-colors duration-200"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20tudo%20bem%20Thiago.%20Vi%20o%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" class="bg-brand-600 hover:bg-brand-500 text-white px-6 py-2.5 rounded-lg font-bold transition-all shadow-lg hover:shadow-brand-500/40 hover:-translate-y-0.5 duration-300">
-                    Falar com Thiago
+            <div class="hidden lg:flex items-center space-x-3">
+                <a href="https://instagram.com/othiagorosatreinador" target="_blank" rel="noopener noreferrer" aria-label="Instagram Thiago Rosa" class="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-slate-300 hover:text-brand-400 hover:border-brand-500/40 transition-all duration-200">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                </a>
+                <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20tudo%20bem%20Thiago.%20Vi%20o%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener noreferrer" class="btn-brand px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Falar com Thiago</span>
                 </a>
             </div>
 
-            <button id="menu-btn" class="lg:hidden text-slate-300 text-3xl focus:outline-none z-20 transition-transform duration-300">
+            <button id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-slate-200 text-xl focus:outline-none z-20 transition-all duration-200">
                 <i class="fa-solid fa-bars" id="menu-icon"></i>
             </button>
         </div>
 
-        <div id="mobile-menu" class="hidden absolute top-0 left-0 w-full h-screen bg-dark-950 flex flex-col items-center justify-center space-y-8 text-xl font-bold z-10 overflow-y-auto pb-10">
-            <a href="#metodo" class="mobile-link text-slate-300 hover:text-white mt-10">O Método</a>
-            <a href="#evolucao" class="mobile-link text-slate-300 hover:text-white">Prática</a>
-            <a href="#depoimentos" class="mobile-link text-slate-300 hover:text-white">Resultados</a>
-            <a href="#planos-presencial" class="mobile-link text-slate-300 hover:text-white">Planos Presenciais</a>
-            <a href="#planos-online" class="mobile-link text-slate-300 hover:text-white">Planos Online</a>
-            <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20tudo%20bem%20Thiago.%20Vi%20o%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" class="bg-brand-600 text-white px-8 py-4 rounded-xl w-4/5 text-center mt-6 shadow-lg shadow-brand-500/20 active:scale-95 transition-transform">
-                <i class="fa-brands fa-whatsapp mr-2"></i> Chamar no WhatsApp
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden fixed inset-0 w-full h-screen bg-dark-950/98 backdrop-blur-xl flex flex-col items-center justify-center space-y-6 text-2xl font-display font-bold tracking-wide uppercase z-10 overflow-y-auto px-6">
+            <a href="#metodo" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">O Método</a>
+            <a href="#evolucao" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">Prática</a>
+            <a href="#depoimentos" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">Resultados</a>
+            <a href="#planos-presencial" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">Planos Presenciais</a>
+            <a href="#planos-online" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">Planos Online</a>
+            <a href="#faq" class="mobile-link text-slate-200 hover:text-brand-400 transition-colors">Dúvidas</a>
+            <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20tudo%20bem%20Thiago.%20Vi%20o%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener noreferrer" class="btn-brand font-sans text-base font-bold normal-case px-8 py-4 rounded-xl w-full max-w-xs text-center mt-4 flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Chamar no WhatsApp
             </a>
         </div>
     </nav>
 
-    <header class="relative pt-32 pb-16 px-6 md:pt-40 md:pb-24 flex flex-col md:flex-row items-center max-w-7xl mx-auto overflow-hidden">
-        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-600/10 rounded-full blur-[120px] -z-10 animate-ambient-pulse"></div>
+    <!-- Hero -->
+    <header id="inicio" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden hero-grid">
+        <div class="absolute top-12 left-1/4 w-[520px] h-[520px] rounded-full blur-[140px] -z-10 animate-ambient-pulse ambient-orb"></div>
+        <div class="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full blur-[130px] -z-10 opacity-40 ambient-orb-secondary"></div>
 
-        <div class="md:w-1/2 text-center md:text-left z-10 reveal">
-            <div class="inline-block border border-brand-500/30 bg-brand-500/10 text-brand-400 font-bold px-4 py-1.5 rounded-full text-xs md:text-sm mb-6 uppercase tracking-widest shadow-inner">
-                CREF: 48153-G PR | MAIS DE 12 ANOS MUDANDO CORPOS
-            </div>
-            
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-6 tracking-tight">
-                Perdido(a) na academia? Eu tenho a solução. Construa um <span class="text-brand-400 text-glow">físico de respeito</span> com o método certo.
-            </h1>
-            
-            <p class="text-lg text-slate-300 max-w-xl mx-auto md:mx-0 mb-8 font-medium">
-                Crescer sem acompanhamento e sem ajuste de carga é queimar largada. Tenha o passo a passo exato e a ciência dos maiores do Brasil no seu treino.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-10">
-                <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago.%20Quero%20iniciar%20minha%20transforma%C3%A7%C3%A3o!" target="_blank" class="bg-brand-600 hover:bg-brand-500 text-white text-lg font-bold py-4 px-8 rounded-xl shadow-[0_0_25px_rgba(245,158,11,0.4)] transition-all hover:scale-105 flex items-center justify-center group duration-300">
-                    <i class="fa-brands fa-whatsapp text-2xl mr-3 group-hover:rotate-12 transition-transform duration-200"></i> Iniciar Transformação
-                </a>
-            </div>
-        </div>
+        <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <div class="lg:w-7/12 text-center lg:text-left z-10 reveal active">
+                <div class="inline-flex items-center gap-2.5 border border-brand-500/30 bg-brand-500/10 text-brand-400 font-semibold px-4 py-2 rounded-full text-[11px] sm:text-xs mb-7 uppercase tracking-[0.16em]">
+                    <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                    CREF: 48153-G PR &bull; Mais de 12 anos mudando corpos
+                </div>
 
-        <div class="md:w-1/2 mt-10 md:mt-0 flex flex-col items-center z-10 reveal gap-6">
-            <div class="relative w-full max-w-[320px] md:max-w-sm group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-brand-400 rounded-[2.5rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-                <div class="aspect-[4/5] bg-dark-800 rounded-[2rem] border border-dark-700 overflow-hidden relative shadow-2xl flex items-center justify-center image-glow">
-                    <img src="assets/img/thiagorosa.jpg" alt="Thiago Rosa Treinador" class="w-full h-auto transition-all duration-700 transform group-hover:scale-105">
-                    <div class="absolute bottom-4 left-4 right-4 glass-panel p-3 rounded-xl backdrop-blur-md border-white/10 text-center">
-                        <p class="text-white font-black text-lg">Thiago Rosa</p>
-                        <p class="text-brand-400 text-xs font-bold uppercase tracking-wide">Treinador</p>
+                <h1 data-edit-id="hero-titulo" class="font-display text-5xl sm:text-6xl xl:text-[74px] font-black text-white leading-[0.98] uppercase tracking-tight mb-6">
+                    Perdido(a) na academia? Eu tenho a solução. Construa um <span class="text-gradient-brand">físico de respeito</span> com o método certo.
+                </h1>
+
+                <p data-edit-id="hero-subtitulo" class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
+                    Crescer sem acompanhamento e sem ajuste de carga é queimar largada. Tenha o passo a passo exato e a ciência dos maiores do Brasil no seu treino.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago.%20Quero%20iniciar%20minha%20transforma%C3%A7%C3%A3o!" target="_blank" rel="noopener noreferrer" class="btn-brand text-base sm:text-lg font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 group">
+                        <i class="fa-brands fa-whatsapp text-2xl group-hover:rotate-12 transition-transform duration-200"></i>
+                        <span>Iniciar Transformação</span>
+                    </a>
+                    <a href="#planos-online" class="px-7 py-4 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-white font-semibold text-base flex items-center justify-center gap-2 transition-all duration-200">
+                        <span>Ver Planos</span>
+                        <i class="fa-solid fa-arrow-down text-xs text-brand-400"></i>
+                    </a>
+                </div>
+
+                <!-- Faixa de Credenciais -->
+                <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-7 border-t border-white/10">
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-black text-white leading-none">+12<span class="text-brand-400">a</span></p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1">Experiência</p>
+                    </div>
+                    <div class="border-x border-white/10 px-2">
+                        <p class="font-display text-3xl sm:text-4xl font-black text-white leading-none">100<span class="text-brand-400">%</span></p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1">Individualizado</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-black text-white leading-none pt-1">VIP</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1.5">Suporte Direto</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto Principal -->
+            <div class="lg:w-5/12 w-full flex justify-center z-10 reveal active">
+                <div class="relative w-full max-w-[360px] md:max-w-[400px] group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-b from-brand-500/40 via-brand-600/10 to-transparent rounded-[2.4rem] blur-xl opacity-60 group-hover:opacity-90 transition duration-700"></div>
+                    <div class="relative aspect-[4/5] rounded-[2rem] border border-white/15 bg-dark-900 overflow-hidden shadow-2xl image-glow">
+                        <img id="foto-perfil-thiago" src="assets/img/thiagorosa.jpg" alt="Thiago Rosa Treinador" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/20 to-transparent"></div>
+
+                        <div class="absolute top-4 right-4 bg-dark-950/75 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved text-brand-400 text-xs"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-white">CREF 48153-G/PR</span>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 glass-panel-strong p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                            <div>
+                                <p class="font-display text-2xl font-black text-white uppercase leading-none tracking-wide">Thiago Rosa</p>
+                                <p class="text-brand-400 text-[11px] font-bold uppercase tracking-[0.2em] mt-1">Treinador &amp; Mentor</p>
+                            </div>
+                            <span class="w-10 h-10 rounded-xl bg-brand-500/15 border border-brand-500/30 flex items-center justify-center text-brand-400">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <section class="pb-20 pt-6 max-w-5xl mx-auto px-6 relative reveal">
-        <div class="glass-panel p-6 md:p-8 rounded-[2rem] border-brand-500/30">
-            <div class="text-center mb-6">
-                <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest text-glow mb-2">RECONHECIMENTO NA ELITE FITNESS</p>
-                <h3 class="text-xl md:text-2xl text-white font-black">Podcaster com <span class="text-brand-400">Paulo Muzy</span> e <span class="text-brand-400">Julio Balestrin</span></h3>
+    <!-- Destaque Podcast / Autoridade -->
+    <section class="py-16 md:py-24 max-w-5xl mx-auto px-6 relative reveal">
+        <div class="glass-panel rounded-[2rem] p-5 sm:p-8 border border-white/10 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.85)] relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-brand-400/70 to-transparent"></div>
+            <div class="text-center mb-7">
+                <span class="inline-flex items-center gap-2 text-[11px] text-brand-400 font-bold uppercase tracking-[0.22em] mb-2">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    Reconhecimento na Elite Fitness
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl text-white font-black uppercase tracking-tight">
+                    No podcast com <span class="text-brand-400">Paulo Muzy</span> e <span class="text-brand-400">Julio Balestrin</span>
+                </h2>
             </div>
-            <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-dark-700 bg-black">
-                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/q1WY6K1HmHY?si=4c97P4jjp2jdCILl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/q1WY6K1HmHY?si=4c97P4jjp2jdCILl" title="Thiago Rosa com Paulo Muzy e Julio Balestrin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
-    <section id="metodo" class="py-24 max-w-7xl mx-auto px-6 relative reveal border-t border-dark-800">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight uppercase">Um sistema de <span class="text-brand-400">Alta Performance.</span></h2>
-            <p class="text-slate-400 max-w-2xl mx-auto text-lg font-medium">Acompanhamento corpo a corpo, feito para quem quer resultado rápido e seguro.</p>
+    <!-- O Método -->
+    <section id="metodo" class="py-24 max-w-7xl mx-auto px-6 relative reveal section-divider">
+        <div class="text-center mb-16 max-w-3xl mx-auto">
+            <span class="section-eyebrow">Estrutura de Treino</span>
+            <h2 data-edit-id="metodo-titulo" class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white mt-2 mb-4 tracking-tight uppercase leading-none">
+                Um sistema de <span class="text-gradient-brand">Alta Performance.</span>
+            </h2>
+            <p data-edit-id="metodo-subtitulo" class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                Acompanhamento corpo a corpo, feito para quem quer resultado rápido e seguro.
+            </p>
         </div>
-        
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="glass-panel p-8 rounded-3xl hover-lift group">
-                <i class="fa-solid fa-mobile-screen text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">Aplicativo Exclusivo</h3>
+            <article class="glass-panel p-8 rounded-3xl hover-lift group relative">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <span class="font-display text-lg font-bold text-white/20">01</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">Aplicativo Exclusivo</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">Tenha seu treino, histórico de cargas e periodização direto no celular, com uma interface absurda de fácil.</p>
-            </div>
-            
-            <div class="glass-panel p-8 rounded-3xl border-brand-500/30 hover:border-brand-500/60 hover-lift group relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl uppercase tracking-wider">Acesso VIP</div>
-                <i class="fa-brands fa-whatsapp text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">WhatsApp Sem Restrição</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Dúvida sobre o peso? Me manda mensagem na hora do treino e eu te ajusto na mesma hora.</p>
-            </div>
+            </article>
 
-            <div class="glass-panel p-8 rounded-3xl hover-lift group">
-                <i class="fa-solid fa-person-chalkboard text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">Vídeos Autorais</h3>
+            <article class="glass-panel p-8 rounded-3xl featured-card hover-lift group relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-2xl uppercase tracking-widest">Acesso VIP</div>
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge icon-badge-active"><i class="fa-brands fa-whatsapp"></i></div>
+                    <span class="font-display text-lg font-bold text-brand-400/40">02</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">WhatsApp Sem Restrição</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">Dúvida sobre o peso? Me manda mensagem na hora do treino e eu te ajusto na mesma hora.</p>
+            </article>
+
+            <article class="glass-panel p-8 rounded-3xl hover-lift group relative">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge"><i class="fa-solid fa-person-chalkboard"></i></div>
+                    <span class="font-display text-lg font-bold text-white/20">03</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">Vídeos Autorais</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">Nada de banco de imagens genérico. Eu mesmo gravo a execução perfeita para te mostrar onde o músculo deve fritar.</p>
-            </div>
+            </article>
 
-            <div class="glass-panel p-8 rounded-3xl hover-lift group">
-                <i class="fa-solid fa-bolt text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">Métodos Avançados</h3>
+            <article class="glass-panel p-8 rounded-3xl hover-lift group relative">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge"><i class="fa-solid fa-bolt"></i></div>
+                    <span class="font-display text-lg font-bold text-white/20">04</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">Métodos Avançados</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">Drop-set, Rest-Pause e FST-7 baseados no seu nível para estourar qualquer platô de resultados.</p>
-            </div>
+            </article>
 
-            <div class="glass-panel p-8 rounded-3xl hover-lift group">
-                <i class="fa-solid fa-video text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">Correção em Tempo Real</h3>
+            <article class="glass-panel p-8 rounded-3xl hover-lift group relative">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge"><i class="fa-solid fa-video"></i></div>
+                    <span class="font-display text-lg font-bold text-white/20">05</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">Correção em Tempo Real</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">Filmou sua série? Me manda. Eu analiso o seu ângulo e te corrijo para você nunca se lesionar e pegar muito mais peso.</p>
-            </div>
+            </article>
 
-            <div class="glass-panel p-8 rounded-3xl hover-lift group">
-                <i class="fa-solid fa-arrow-up-right-dots text-3xl text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300"></i>
-                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">Controle de Carga (KG)</h3>
+            <article class="glass-panel p-8 rounded-3xl hover-lift group relative">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="icon-badge"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
+                    <span class="font-display text-lg font-bold text-white/20">06</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2.5">Controle de Carga (KG)</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">Fazemos a progressão matemática da sua força semanalmente. É assim que o músculo entende que precisa crescer.</p>
-            </div>
+            </article>
         </div>
     </section>
 
-    <section id="evolucao" class="py-24 max-w-7xl mx-auto px-6 relative reveal border-t border-dark-800">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight uppercase">A prática além da <span class="text-brand-400">teoria.</span></h2>
-            <p class="text-slate-400 mt-4 text-lg">A experiência de quem vive o esporte e aplica o método na vida real.</p>
+    <!-- Evolução / Prática (6 fotos em grid equilibrado 3x2) -->
+    <section id="evolucao" class="py-24 max-w-7xl mx-auto px-6 relative reveal section-divider">
+        <div class="text-center mb-14 max-w-3xl mx-auto">
+            <span class="section-eyebrow">Resultados Reais</span>
+            <h2 data-edit-id="evolucao-titulo" class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white mt-2 mb-4 tracking-tight uppercase leading-none">
+                A prática além da <span class="text-gradient-brand">teoria.</span>
+            </h2>
+            <p data-edit-id="evolucao-subtitulo" class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                A experiência de quem vive o esporte e aplica o método na vida real. Clique em qualquer foto para ampliar.
+            </p>
         </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/competicao_thiago.jpg" alt="Thiago Rosa Competição" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-trophy text-brand-400 mr-1"></i> Shape de Competição</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/projeto_aluno.jpg" alt="Evolução Aluno" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-fire text-brand-400 mr-1"></i> Projeto Mentorado</p>
-                    </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/competicao_thiago.jpg" alt="Thiago Rosa em Competição" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-trophy text-brand-400"></i> Shape de Competição
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Palco</span>
+                </figcaption>
+            </figure>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/thiagometa.jpeg" alt="Evolução Pessoal Thiago Rosa" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-trophy text-brand-400 mr-1"></i> Evolução do Treinador</p>
-                    </div>
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/projeto_aluno.jpg" alt="Evolução Projeto Mentorado" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-fire text-brand-400"></i> Projeto Mentorado
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Evolução</span>
+                </figcaption>
+            </figure>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/alunothiago.jpeg" alt="Evolução Aluno Mentoria" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-fire text-brand-400 mr-1"></i> Evolução Mentorado</p>
-                    </div>
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/alunothiago.jpeg" alt="Evolução Aluno Mentoria" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-fire text-brand-400"></i> Evolução Mentorado
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Resultado</span>
+                </figcaption>
+            </figure>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/antesedepoisaluna.jpeg" alt="Evolução Aluna 60 dias" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-bolt text-brand-400 mr-1"></i> 60 Dias de Foco</p>
-                    </div>
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/mentoradoganhandopremio.jpg" alt="Mentorado Campeão" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-medal text-brand-400"></i> Mentorado Campeão
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Pódio</span>
+                </figcaption>
+            </figure>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/antesedepoisoutraaluna.jpeg" alt="Evolução Aluna Hipertrofia" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-arrow-trend-up text-brand-400 mr-1"></i> Definição & Tônus</p>
-                    </div>
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/aluna1.jpg" alt="Evolução Aluna 1" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
-            
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/mentoradoganhandopremio.jpg" alt="Mentorado Campeão" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-medal text-brand-400 mr-1"></i> Mentorado Campeão</p>
-                    </div>
-                </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-star text-brand-400"></i> Seca Rápida
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Definição</span>
+                </figcaption>
+            </figure>
 
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/aluna1.jpg" alt="Evolução Aluna 1" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-star text-brand-400 mr-1"></i> Seca Rápida</p>
-                    </div>
+            <figure class="gallery-card group" data-lightbox="true">
+                <div class="gallery-img-wrap">
+                    <img src="assets/img/aluna2.jpg" alt="Evolução Aluna 2" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                 </div>
-            </div>
-
-            <div class="glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col">
-                <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
-                    <img src="assets/img/aluna2.jpg" alt="Evolução Aluna 2" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
-                        <p class="text-white font-bold text-xs"><i class="fa-solid fa-dumbbell text-brand-400 mr-1"></i> Ganho de Força</p>
-                    </div>
-                </div>
-            </div>
+                <figcaption class="gallery-caption">
+                    <span class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i class="fa-solid fa-dumbbell text-brand-400"></i> Ganho de Força
+                    </span>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">Hipertrofia</span>
+                </figcaption>
+            </figure>
         </div>
     </section>
 
-    <section id="depoimentos" class="py-24 bg-dark-900/40 border-y border-dark-800 relative reveal">
-        <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
-            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight uppercase">Quem usa, <span class="text-brand-400">recomenda.</span></h2>
-            <p class="text-slate-400 mt-4 text-lg">Resultados visíveis e comprovados.</p>
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="py-24 bg-dark-900/60 border-y border-white/10 relative reveal">
+        <div class="max-w-7xl mx-auto px-6 mb-14 text-center">
+            <span class="section-eyebrow">Prova Social</span>
+            <h2 data-edit-id="depoimentos-titulo" class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white mt-2 mb-4 tracking-tight uppercase leading-none">
+                Quem usa, <span class="text-gradient-brand">recomenda.</span>
+            </h2>
+            <p data-edit-id="depoimentos-subtitulo" class="text-slate-400 text-base sm:text-lg">
+                Resultados visíveis e comprovados.
+            </p>
         </div>
 
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="glass-panel p-6 rounded-3xl flex flex-col hover:border-brand-500/30 transition-colors duration-300">
-                <div class="flex text-brand-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="text-slate-300 text-sm italic mb-6 flex-grow leading-relaxed">"O ajuste de carga do Thiago mudou tudo. Saí de um platô de 8 meses e comecei a ver hipertrofia real nos ombros e costas."</p>
-                <div class="flex items-center gap-3 pt-4 border-t border-dark-800">
-                    <div class="w-10 h-10 bg-dark-800 rounded-full flex items-center justify-center text-white font-black shadow-inner">H</div>
-                    <div><h4 class="text-white font-bold text-sm">Henrique D.</h4><p class="text-slate-500 text-xs">Empresário</p></div>
+            <div class="glass-panel p-6 rounded-3xl flex flex-col hover-lift relative">
+                <i class="fa-solid fa-quote-right absolute top-5 right-6 text-2xl text-white/[0.06]"></i>
+                <div class="flex text-brand-400 text-xs gap-0.5 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-300 text-sm mb-6 flex-grow leading-relaxed">"O ajuste de carga do Thiago mudou tudo. Saí de um platô de 8 meses e comecei a ver hipertrofia real nos ombros e costas."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div class="avatar-ring">H</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Henrique D.</h4>
+                        <p class="text-slate-500 text-xs">Empresário</p>
+                    </div>
                 </div>
             </div>
-            <div class="glass-panel p-6 rounded-3xl flex flex-col hover:border-brand-500/30 transition-colors duration-300">
-                <div class="flex text-brand-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="text-slate-300 text-sm italic mb-6 flex-grow leading-relaxed">"Treinava fofo e nem sabia. O aplicativo é muito fácil de usar e ter o WhatsApp dele para tirar dúvida me dá muita segurança."</p>
-                <div class="flex items-center gap-3 pt-4 border-t border-dark-800">
-                    <div class="w-10 h-10 bg-dark-800 rounded-full flex items-center justify-center text-white font-black shadow-inner">A</div>
-                    <div><h4 class="text-white font-bold text-sm">Amanda C.</h4><p class="text-slate-500 text-xs">Arquiteta</p></div>
+
+            <div class="glass-panel p-6 rounded-3xl flex flex-col hover-lift relative">
+                <i class="fa-solid fa-quote-right absolute top-5 right-6 text-2xl text-white/[0.06]"></i>
+                <div class="flex text-brand-400 text-xs gap-0.5 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-300 text-sm mb-6 flex-grow leading-relaxed">"Treinava fofo e nem sabia. O aplicativo é muito fácil de usar e ter o WhatsApp dele para tirar dúvida me dá muita segurança."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div class="avatar-ring">A</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Amanda C.</h4>
+                        <p class="text-slate-500 text-xs">Arquiteta</p>
+                    </div>
                 </div>
             </div>
-            <div class="glass-panel p-6 rounded-3xl flex flex-col hover:border-brand-500/30 transition-colors duration-300">
-                <div class="flex text-brand-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="text-slate-300 text-sm italic mb-6 flex-grow leading-relaxed">"Sempre fui o cara magro treinando sem ficha. Em 3 meses de mentoria meu peitoral e braço mudaram de formato."</p>
-                <div class="flex items-center gap-3 pt-4 border-t border-dark-800">
-                    <div class="w-10 h-10 bg-dark-800 rounded-full flex items-center justify-center text-white font-black shadow-inner">R</div>
-                    <div><h4 class="text-white font-bold text-sm">Rafael T.</h4><p class="text-slate-500 text-xs">Desenvolvedor</p></div>
+
+            <div class="glass-panel p-6 rounded-3xl flex flex-col hover-lift relative">
+                <i class="fa-solid fa-quote-right absolute top-5 right-6 text-2xl text-white/[0.06]"></i>
+                <div class="flex text-brand-400 text-xs gap-0.5 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-300 text-sm mb-6 flex-grow leading-relaxed">"Sempre fui o cara magro treinando sem ficha. Em 3 meses de mentoria meu peitoral e braço mudaram de formato."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div class="avatar-ring">R</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Rafael T.</h4>
+                        <p class="text-slate-500 text-xs">Desenvolvedor</p>
+                    </div>
                 </div>
             </div>
-            <div class="glass-panel p-6 rounded-3xl flex flex-col hover:border-brand-500/30 transition-colors duration-300">
-                <div class="flex text-brand-400 text-xs mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                <p class="text-slate-300 text-sm italic mb-6 flex-grow leading-relaxed">"Os vídeos dele executando os exercícios matam qualquer dúvida. Nada de foto estática do Google. É ele lá, mostrando onde deve queimar."</p>
-                <div class="flex items-center gap-3 pt-4 border-t border-dark-800">
-                    <div class="w-10 h-10 bg-dark-800 rounded-full flex items-center justify-center text-white font-black shadow-inner">L</div>
-                    <div><h4 class="text-white font-bold text-sm">Letícia P.</h4><p class="text-slate-500 text-xs">Médica</p></div>
+
+            <div class="glass-panel p-6 rounded-3xl flex flex-col hover-lift relative">
+                <i class="fa-solid fa-quote-right absolute top-5 right-6 text-2xl text-white/[0.06]"></i>
+                <div class="flex text-brand-400 text-xs gap-0.5 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-300 text-sm mb-6 flex-grow leading-relaxed">"Os vídeos dele executando os exercícios matam qualquer dúvida. Nada de foto estática do Google. É ele lá, mostrando onde deve queimar."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div class="avatar-ring">L</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Letícia P.</h4>
+                        <p class="text-slate-500 text-xs">Médica</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="planos-presencial" class="py-24 px-6 max-w-7xl mx-auto border-t border-dark-800">
-        <div class="text-center mb-16 reveal">
-            <h2 class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight uppercase">Atendimento <span class="text-brand-400">Presencial</span></h2>
-            <p class="text-slate-400 text-lg">Consultoria lado a lado para máxima performance e correção instantânea.</p>
+    <!-- Planos Presenciais -->
+    <section id="planos-presencial" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal max-w-3xl mx-auto">
+            <span class="section-eyebrow">Acompanhamento Lado a Lado</span>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white mt-2 mb-4 tracking-tight uppercase leading-none">
+                Atendimento <span class="text-gradient-brand">Presencial</span>
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Consultoria lado a lado para máxima performance e correção instantânea.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            <div class="glass-panel p-4 rounded-[2rem] reveal group shadow-2xl">
-                <img src="assets/img/planos.PNG" alt="Tabela de Preços Atendimento Presencial" class="w-full h-auto rounded-xl object-contain group-hover:scale-[1.01] transition-transform duration-500">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center max-w-6xl mx-auto">
+            <div class="lg:col-span-6 gallery-card group reveal" data-lightbox="true">
+                <div class="gallery-img-wrap bg-dark-900">
+                    <img src="assets/img/planos.PNG" alt="Tabela de Preços Atendimento Presencial" class="w-full h-auto block object-contain group-hover:scale-[1.015] transition-transform duration-500" loading="lazy">
+                    <span class="gallery-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </div>
             </div>
 
-            <div class="space-y-4 reveal">
-                <h3 class="text-2xl font-bold text-white mb-6 uppercase tracking-wider border-b border-dark-700 pb-2">Agende seu plano</h3>
-                
-                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20agendar%20uma%20AULA%20AVULSA." target="_blank" class="w-full glass-panel hover:bg-brand-600 hover:border-brand-500 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all group duration-200">
-                    <span>Aula Avulsa</span>
-                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-xl"></i></span>
+            <div class="lg:col-span-6 space-y-3.5 reveal">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">Agende seu plano</h3>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Via WhatsApp</span>
+                </div>
+
+                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20agendar%20uma%20AULA%20AVULSA." target="_blank" rel="noopener noreferrer" class="plan-row group">
+                    <div>
+                        <span class="block font-bold text-white text-base">Aula Avulsa</span>
+                        <span class="text-xs text-slate-400 group-hover:text-white/80">Sessão única experimental</span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-2xl transition-colors"></i>
                 </a>
 
-                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%202X%20NA%20SEMANA." target="_blank" class="w-full glass-panel hover:bg-brand-600 hover:border-brand-500 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all group duration-200">
-                    <span>2x na semana</span>
-                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-xl"></i></span>
+                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%202X%20NA%20SEMANA." target="_blank" rel="noopener noreferrer" class="plan-row group">
+                    <div>
+                        <span class="block font-bold text-white text-base">2x na semana</span>
+                        <span class="text-xs text-slate-400 group-hover:text-white/80">Consistência e técnica</span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-2xl transition-colors"></i>
                 </a>
 
-                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%203X%20NA%20SEMANA." target="_blank" class="w-full bg-brand-600 border border-brand-500 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all hover:scale-[1.02] shadow-[0_0_20px_rgba(245,158,11,0.3)] duration-300">
-                    <span>3x na semana (Recomendado)</span>
-                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-white text-xl"></i></span>
+                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%203X%20NA%20SEMANA." target="_blank" rel="noopener noreferrer" class="plan-row-featured group">
+                    <div>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="font-bold text-white text-base">3x na semana</span>
+                            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-white">Recomendado</span>
+                        </div>
+                        <span class="text-xs text-white/85">Equilíbrio ideal entre volume e evolução</span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-white text-2xl group-hover:scale-110 transition-transform"></i>
                 </a>
 
-                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%204X%20NA%20SEMANA." target="_blank" class="w-full glass-panel hover:bg-brand-600 hover:border-brand-500 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all group duration-200">
-                    <span>4x na semana</span>
-                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-xl"></i></span>
+                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%204X%20NA%20SEMANA." target="_blank" rel="noopener noreferrer" class="plan-row group">
+                    <div>
+                        <span class="block font-bold text-white text-base">4x na semana</span>
+                        <span class="text-xs text-slate-400 group-hover:text-white/80">Alta frequência de treino</span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-2xl transition-colors"></i>
                 </a>
 
-                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%205X%20NA%20SEMANA." target="_blank" class="w-full glass-panel hover:bg-brand-600 hover:border-brand-500 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all group duration-200">
-                    <span>5x na semana</span>
-                    <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-xl"></i></span>
+                <a href="https://wa.me/5544991772323?text=Ol%C3%A1%20Thiago!%20Vi%20a%20tabela%20no%20site%20e%20gostaria%20de%20assinar%20o%20plano%20PRESENCIAL%20de%205X%20NA%20SEMANA." target="_blank" rel="noopener noreferrer" class="plan-row group">
+                    <div>
+                        <span class="block font-bold text-white text-base">5x na semana</span>
+                        <span class="text-xs text-slate-400 group-hover:text-white/80">Foco total e máxima intensidade</span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-brand-400 group-hover:text-white text-2xl transition-colors"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <section class="pt-24 max-w-5xl mx-auto px-6 relative reveal">
-        <div class="text-center mb-8">
-            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tight uppercase">Mentoria <span class="text-brand-400">Online</span></h2>
-            <p class="text-slate-400 text-lg mt-2 font-medium">Veja exatamente como funciona a estrutura por dentro do aplicativo.</p>
+    <!-- Mentoria Online - Vídeo -->
+    <section class="pt-24 max-w-5xl mx-auto px-6 relative reveal section-divider">
+        <div class="text-center mb-10 max-w-3xl mx-auto">
+            <span class="section-eyebrow">Por Dentro do App</span>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-white mt-2 mb-3 tracking-tight uppercase leading-none">
+                Mentoria <span class="text-gradient-brand">Online</span>
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Veja exatamente como funciona a estrutura por dentro do aplicativo.
+            </p>
         </div>
-        <div class="aspect-video w-full rounded-[2rem] overflow-hidden shadow-[0_0_40px_rgba(245,158,11,0.15)] border border-brand-500/20 bg-black">
-            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/uJqeS1U-49Y?si=ONldIN4oQgpwcGw1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="relative group">
+            <div class="absolute -inset-2 bg-gradient-to-r from-brand-600/20 via-brand-400/10 to-brand-600/20 rounded-[2.4rem] blur-2xl opacity-60 -z-10"></div>
+            <div class="aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl border border-brand-500/25 bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/uJqeS1U-49Y?si=ONldIN4oQgpwcGw1" title="Como funciona a Mentoria Online Thiago Rosa" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
         </div>
     </section>
 
-    <section id="planos-online" class="py-24 px-6 max-w-7xl mx-auto border-b border-dark-800">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
-            <div class="glass-panel p-8 md:p-10 rounded-[2.5rem] flex flex-col hover:border-brand-500/30 transition-all duration-300 reveal">
-                <h3 class="text-2xl font-black text-white mb-2 tracking-wide uppercase">Plano 30 Dias</h3>
-                <p class="text-brand-400 text-sm font-bold mb-6 pb-6 border-b border-dark-800">Até 5x sem juros no cartão</p>
-                <ul class="space-y-4 mb-8 flex-grow text-sm md:text-base text-slate-300 font-medium">
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> App Próprio</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Suporte WhatsApp</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Correção de Vídeos</li>
+    <!-- Planos Online -->
+    <section id="planos-online" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto items-stretch">
+            <!-- Plano 30 Dias -->
+            <div class="glass-panel p-8 md:p-9 rounded-[2rem] flex flex-col hover-lift reveal">
+                <div class="mb-6 pb-6 border-b border-white/10">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Início Rápido</span>
+                    <h3 class="font-display text-3xl sm:text-4xl font-black text-white mt-1 tracking-wide uppercase">Plano 30 Dias</h3>
+                    <p class="text-brand-400 text-sm font-semibold mt-2">Até 5x sem juros no cartão</p>
+                </div>
+                <ul class="space-y-3.5 mb-8 flex-grow text-sm md:text-[15px] text-slate-300">
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> App Próprio</li>
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> Suporte WhatsApp</li>
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> Correção de Vídeos</li>
                 </ul>
                 <div class="space-y-3 mt-auto">
-                    <a href="https://sun.eduzz.com/E9C6E1F6" target="_blank" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 rounded-xl text-center transition-all flex items-center justify-center shadow-md active:scale-95 uppercase duration-200">Comprar no Cartão</a>
-                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2030%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" class="w-full bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] font-bold py-3 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm duration-200"><i class="fa-brands fa-whatsapp text-lg"></i> Comprar via PIX (-10%)</a>
+                    <a href="https://sun.eduzz.com/E9C6E1F6" target="_blank" rel="noopener noreferrer" class="btn-brand w-full py-3.5 rounded-xl text-center flex items-center justify-center uppercase text-sm font-bold tracking-wide">Comprar no Cartão</a>
+                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2030%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" rel="noopener noreferrer" class="btn-pix">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Comprar via PIX (-10%)
+                    </a>
                 </div>
             </div>
 
-            <div class="glass-panel p-8 md:p-10 rounded-[2.5rem] border-brand-500/80 relative flex flex-col shadow-[0_0_50px_rgba(245,158,11,0.12)] transform md:-translate-y-6 transition-all duration-300 reveal bg-dark-900/40">
-                <div class="absolute top-0 inset-x-0 bg-gradient-to-r from-brand-600 to-brand-400 text-white text-xs font-black py-2 text-center rounded-t-[2.5rem] uppercase tracking-widest">Mais Escolhido</div>
-                <h3 class="text-2xl font-black text-white mb-2 mt-4 tracking-wide uppercase text-glow">Plano 60 Dias</h3>
-                <p class="text-brand-400 text-sm font-bold mb-6 pb-6 border-b border-dark-800">Até 5x sem juros no cartão</p>
-                <ul class="space-y-4 mb-8 flex-grow text-sm md:text-base text-slate-200 font-medium">
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Tudo do plano 30 dias</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Avaliação Completa</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Ajuste Fino de Carga (KG)</li>
+            <!-- Plano 60 Dias (Destaque) -->
+            <div class="pricing-featured p-8 md:p-9 rounded-[2rem] relative flex flex-col transform md:-translate-y-5 reveal">
+                <div class="absolute top-0 inset-x-0 bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 text-dark-950 text-[11px] font-black py-2 text-center rounded-t-[2rem] uppercase tracking-[0.22em]">
+                    <i class="fa-solid fa-crown mr-1"></i> Mais Escolhido
+                </div>
+                <div class="mb-6 pb-6 border-b border-brand-500/20 mt-5">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-400">Melhor Custo-Benefício</span>
+                    <h3 class="font-display text-3xl sm:text-4xl font-black text-white mt-1 tracking-wide uppercase text-glow">Plano 60 Dias</h3>
+                    <p class="text-brand-400 text-sm font-semibold mt-2">Até 5x sem juros no cartão</p>
+                </div>
+                <ul class="space-y-3.5 mb-8 flex-grow text-sm md:text-[15px] text-slate-100 font-medium">
+                    <li class="flex items-center gap-3"><span class="check-pill check-pill-active"><i class="fa-solid fa-check"></i></span> Tudo do plano 30 dias</li>
+                    <li class="flex items-center gap-3"><span class="check-pill check-pill-active"><i class="fa-solid fa-check"></i></span> Avaliação Completa</li>
+                    <li class="flex items-center gap-3"><span class="check-pill check-pill-active"><i class="fa-solid fa-check"></i></span> Ajuste Fino de Carga (KG)</li>
                 </ul>
                 <div class="space-y-3 mt-auto">
-                    <a href="https://sun.eduzz.com/325172" target="_blank" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 rounded-xl text-center transition-all flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.3)] active:scale-95 uppercase duration-200">Comprar no Cartão</a>
-                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2060%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" class="w-full bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] font-bold py-3 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm duration-200"><i class="fa-brands fa-whatsapp text-lg"></i> Comprar via PIX (-10%)</a>
+                    <a href="https://sun.eduzz.com/325172" target="_blank" rel="noopener noreferrer" class="btn-brand w-full py-4 rounded-xl text-center flex items-center justify-center uppercase text-sm font-extrabold tracking-wide">Comprar no Cartão</a>
+                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2060%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" rel="noopener noreferrer" class="btn-pix">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Comprar via PIX (-10%)
+                    </a>
                 </div>
             </div>
 
-            <div class="glass-panel p-8 md:p-10 rounded-[2.5rem] flex flex-col hover:border-brand-500/30 transition-all duration-300 reveal">
-                <h3 class="text-2xl font-black text-white mb-2 tracking-wide uppercase">Plano 90 Dias</h3>
-                <p class="text-brand-400 text-sm font-bold mb-6 pb-6 border-b border-dark-800">Até 5x sem juros no cartão</p>
-                <ul class="space-y-4 mb-8 flex-grow text-sm md:text-base text-slate-300 font-medium">
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Tudo do plano 60 dias</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Periodização Completa</li>
-                    <li class="flex items-center"><i class="fa-solid fa-check text-brand-400 mr-3"></i> Transformação Absoluta</li>
+            <!-- Plano 90 Dias -->
+            <div class="glass-panel p-8 md:p-9 rounded-[2rem] flex flex-col hover-lift reveal">
+                <div class="mb-6 pb-6 border-b border-white/10">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Evolução Completa</span>
+                    <h3 class="font-display text-3xl sm:text-4xl font-black text-white mt-1 tracking-wide uppercase">Plano 90 Dias</h3>
+                    <p class="text-brand-400 text-sm font-semibold mt-2">Até 5x sem juros no cartão</p>
+                </div>
+                <ul class="space-y-3.5 mb-8 flex-grow text-sm md:text-[15px] text-slate-300">
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> Tudo do plano 60 dias</li>
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> Periodização Completa</li>
+                    <li class="flex items-center gap-3"><span class="check-pill"><i class="fa-solid fa-check"></i></span> Transformação Absoluta</li>
                 </ul>
                 <div class="space-y-3 mt-auto">
-                    <a href="https://sun.eduzz.com/325173" target="_blank" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 rounded-xl text-center transition-all flex items-center justify-center shadow-md active:scale-95 uppercase duration-200">Comprar no Cartão</a>
-                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2090%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" class="w-full bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] font-bold py-3 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm duration-200"><i class="fa-brands fa-whatsapp text-lg"></i> Comprar via PIX (-10%)</a>
+                    <a href="https://sun.eduzz.com/325173" target="_blank" rel="noopener noreferrer" class="btn-brand w-full py-3.5 rounded-xl text-center flex items-center justify-center uppercase text-sm font-bold tracking-wide">Comprar no Cartão</a>
+                    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Quero%20assinar%20o%20plano%20ONLINE%20de%2090%20DIAS%20no%20PIX%20com%2010%25%20de%20desconto." target="_blank" rel="noopener noreferrer" class="btn-pix">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Comprar via PIX (-10%)
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="faq" class="py-24 px-6 max-w-3xl mx-auto reveal border-t border-dark-800">
-        <h2 class="text-3xl font-black text-center text-white mb-10 tracking-tight uppercase underline decoration-brand-500 underline-offset-8">Dúvidas Frequentes</h2>
-        <div class="space-y-4">
-            
-            <div class="glass-panel border-dark-800 rounded-2xl overflow-hidden faq-item transition-all duration-300">
-                <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
-                    <span class="text-base md:text-lg">O treino serve para treinar em casa ou só na academia?</span>
-                    <i class="fa-solid fa-plus text-brand-400 transition-transform duration-300 text-xl"></i>
+    <!-- FAQ -->
+    <section id="faq" class="py-24 px-6 max-w-3xl mx-auto reveal section-divider">
+        <div class="text-center mb-12">
+            <span class="section-eyebrow">Tire suas dúvidas</span>
+            <h2 data-edit-id="faq-titulo" class="font-display text-4xl sm:text-5xl font-black text-white mt-2 tracking-tight uppercase">
+                Dúvidas <span class="text-gradient-brand">Frequentes</span>
+            </h2>
+        </div>
+
+        <div class="space-y-3.5">
+            <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+                <button type="button" class="faq-btn w-full px-6 py-5 text-left font-semibold text-white flex justify-between items-center gap-4 focus:outline-none" aria-expanded="false">
+                    <span class="text-base md:text-[17px]">O treino serve para treinar em casa ou só na academia?</span>
+                    <span class="faq-icon-wrap"><i class="fa-solid fa-plus"></i></span>
                 </button>
-                <div class="faq-content hidden px-6 pb-5 text-slate-400 leading-relaxed border-t border-dark-800/60 pt-3 text-sm md:text-base">
-                    Serve para os dois! O plano é 100% individualizado para o seu ambiente. Seja na academia com todas as máquinas ou na sua casa usando pesos livres e elásticos, o treino é adaptado para gerar o máximo de hipertrofia possível dependendo do seu equipamento.
+                <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                        <p class="px-6 pb-5 pt-3 text-slate-400 leading-relaxed border-t border-white/[0.06] text-sm md:text-base">
+                            Serve para os dois! O plano é 100% individualizado para o seu ambiente. Seja na academia com todas as máquinas ou na sua casa usando pesos livres e elásticos, o treino é adaptado para gerar o máximo de hipertrofia possível dependendo do seu equipamento.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div class="glass-panel border-dark-800 rounded-2xl overflow-hidden faq-item transition-all duration-300">
-                <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
-                    <span class="text-base md:text-lg">Você faz atendimento presencial na academia?</span>
-                    <i class="fa-solid fa-plus text-brand-400 transition-transform duration-300 text-xl"></i>
+            <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+                <button type="button" class="faq-btn w-full px-6 py-5 text-left font-semibold text-white flex justify-between items-center gap-4 focus:outline-none" aria-expanded="false">
+                    <span class="text-base md:text-[17px]">Você faz atendimento presencial na academia?</span>
+                    <span class="faq-icon-wrap"><i class="fa-solid fa-plus"></i></span>
                 </button>
-                <div class="faq-content hidden px-6 pb-5 text-slate-400 leading-relaxed border-t border-dark-800/60 pt-3 text-sm md:text-base">
-                    Sim! Tenho atendimento presencial como Treinador (aulas avulsas ou planos de 2x a 5x na semana). Verifique a tabela de preços na seção "Atendimento Presencial" acima e me chame no WhatsApp para agendarmos o seu horário.
+                <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                        <p class="px-6 pb-5 pt-3 text-slate-400 leading-relaxed border-t border-white/[0.06] text-sm md:text-base">
+                            Sim! Tenho atendimento presencial como Treinador (aulas avulsas ou planos de 2x a 5x na semana). Verifique a tabela de preços na seção "Atendimento Presencial" acima e me chame no WhatsApp para agendarmos o seu horário.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div class="glass-panel border-dark-800 rounded-2xl overflow-hidden faq-item transition-all duration-300">
-                <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
-                    <span class="text-base md:text-lg">Como funciona a correção de vídeos pelo WhatsApp?</span>
-                    <i class="fa-solid fa-plus text-brand-400 transition-transform duration-300 text-xl"></i>
+            <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+                <button type="button" class="faq-btn w-full px-6 py-5 text-left font-semibold text-white flex justify-between items-center gap-4 focus:outline-none" aria-expanded="false">
+                    <span class="text-base md:text-[17px]">Como funciona a correção de vídeos pelo WhatsApp?</span>
+                    <span class="faq-icon-wrap"><i class="fa-solid fa-plus"></i></span>
                 </button>
-                <div class="faq-content hidden px-6 pb-5 text-slate-400 leading-relaxed border-t border-dark-800/60 pt-3 text-sm md:text-base">
-                    É muito simples. Você filma a sua execução de um exercício na academia ou em casa e me envia pelo WhatsApp. Eu analiso a sua postura, biomecânica e velocidade de execução, e te mando o que precisa corrigir para focar no músculo e evitar lesões.
+                <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                        <p class="px-6 pb-5 pt-3 text-slate-400 leading-relaxed border-t border-white/[0.06] text-sm md:text-base">
+                            É muito simples. Você filma a sua execução de um exercício na academia ou em casa e me envia pelo WhatsApp. Eu analiso a sua postura, biomecânica e velocidade de execução, e te mando o que precisa corrigir para focar no músculo e evitar lesões.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div class="glass-panel border-dark-800 rounded-2xl overflow-hidden faq-item transition-all duration-300">
-                <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
-                    <span class="text-base md:text-lg">A mentoria online tem limite de suporte ou horários?</span>
-                    <i class="fa-solid fa-plus text-brand-400 transition-transform duration-300 text-xl"></i>
+            <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+                <button type="button" class="faq-btn w-full px-6 py-5 text-left font-semibold text-white flex justify-between items-center gap-4 focus:outline-none" aria-expanded="false">
+                    <span class="text-base md:text-[17px]">A mentoria online tem limite de suporte ou horários?</span>
+                    <span class="faq-icon-wrap"><i class="fa-solid fa-plus"></i></span>
                 </button>
-                <div class="faq-content hidden px-6 pb-5 text-slate-400 leading-relaxed border-t border-dark-800/60 pt-3 text-sm md:text-base">
-                    Não! O acesso via WhatsApp para alunos da mentoria online é sem restrições. Você pode tirar dúvidas no meio do seu treino ou ao final do dia.
+                <div class="faq-panel">
+                    <div class="faq-panel-inner">
+                        <p class="px-6 pb-5 pt-3 text-slate-400 leading-relaxed border-t border-white/[0.06] text-sm md:text-base">
+                            Não! O acesso via WhatsApp para alunos da mentoria online é sem restrições. Você pode tirar dúvidas no meio do seu treino ou ao final do dia.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-dark-950 border-t border-dark-900 py-12">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+    <!-- Footer -->
+    <footer class="bg-[#050608] border-t border-white/10 py-14">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
             <div class="flex flex-col items-center md:items-start">
-                <div class="flex items-center gap-3 mb-3 group">
+                <div class="flex items-center gap-3 mb-2.5 group">
                     <img src="assets/img/logo_thiago.png" alt="Logo Thiago Rosa" class="h-10 w-auto group-hover:scale-105 transition-transform duration-300">
-                    <span class="text-2xl font-black tracking-tighter text-brand-400 uppercase drop-shadow-md">THIAGO ROSA</span>
+                    <span class="font-display text-2xl font-black tracking-wide text-white uppercase">THIAGO <span class="text-brand-400">ROSA</span></span>
                 </div>
-                <p class="text-slate-500 text-sm">Mentoria Fitness Inteligente | CREF: 48153-G PR</p>
+                <p class="text-slate-500 text-sm">Mentoria Fitness Inteligente &bull; CREF: 48153-G PR</p>
             </div>
-            <div class="flex space-x-5 mt-6 md:mt-0">
-                <a href="https://instagram.com/othiagorosatreinador" target="_blank" class="w-12 h-12 rounded-full bg-dark-900 flex items-center justify-center text-slate-400 hover:bg-brand-500 hover:text-white transition-all shadow-inner duration-300"><i class="fa-brands fa-instagram text-xl"></i></a>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                <a href="#metodo" class="hover:text-brand-400 transition-colors">O Método</a>
+                <a href="#evolucao" class="hover:text-brand-400 transition-colors">Prática</a>
+                <a href="#planos-presencial" class="hover:text-brand-400 transition-colors">Presencial</a>
+                <a href="#planos-online" class="hover:text-brand-400 transition-colors">Online</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com/othiagorosatreinador" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-brand-500 hover:text-dark-950 hover:border-brand-500 transition-all duration-300">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                </a>
+                <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Vi%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all duration-300">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-6 text-center mt-12 pt-6 border-t border-dark-800/40 text-slate-600 text-sm font-medium">
-            &copy; 2026 Thiago Rosa. Todos os direitos reservados. <br>
-            <span class="text-xs mt-3 block text-slate-500/40">Designed by <strong>Kaio Daniel</strong> | Campo Mourão, PR</span>
-            <button id="btn-abrir-painel-thiago" type="button" class="mt-4 text-xs text-slate-600 hover:text-brand-400 transition-colors underline underline-offset-4">
+
+        <div class="max-w-7xl mx-auto px-6 text-center mt-10 pt-6 border-t border-white/[0.06] text-slate-500 text-xs sm:text-sm">
+            <p>&copy; 2026 Thiago Rosa. Todos os direitos reservados.</p>
+            <p class="text-[11px] mt-2 text-slate-600">Designed by <strong class="text-slate-500">Kaio Daniel</strong> | Campo Mourão, PR</p>
+            <button id="btn-abrir-painel-thiago" type="button" class="mt-4 text-[11px] text-slate-600 hover:text-brand-400 transition-colors underline underline-offset-4">
                 Área do Treinador
             </button>
         </div>
     </footer>
 
-    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Vi%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl z-50 hover:scale-110 active:scale-95 transition-transform duration-200">
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5569981499387?text=Ol%C3%A1%20Thiago!%20Vi%20seu%20site%20e%20quero%20entender%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="whatsapp-fab fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl z-40 hover:scale-110 active:scale-95 transition-transform duration-200">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+    <!-- Lightbox de Imagens -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/92 backdrop-blur-md p-4">
+        <button id="lightbox-close" type="button" aria-label="Fechar imagem" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[82vh] w-auto h-auto rounded-2xl shadow-2xl border border-white/10 object-contain">
+            <p id="lightbox-caption" class="text-slate-200 text-sm font-semibold mt-4 text-center"></p>
+        </div>
+    </div>
+
     <!-- Modal de Login: Thiago Rosa -->
     <div id="modal-login-thiago" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 text-slate-100 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black uppercase tracking-wide text-amber-400">Login do Treinador</h3>
-                <button id="btn-fechar-login-thiago" type="button" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <div class="w-full max-w-md rounded-2xl bg-dark-900 border border-white/15 p-6 text-slate-100 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display text-2xl font-black uppercase tracking-wide text-brand-400">Login do Treinador</h3>
+                <button id="btn-fechar-login-thiago" type="button" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
             </div>
             <form id="form-login-thiago" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Usuário</label>
-                    <input id="input-usuario-thiago" type="text" autocomplete="username" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Usuário</label>
+                    <input id="input-usuario-thiago" type="text" autocomplete="username" required class="w-full rounded-xl bg-dark-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-brand-400 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Senha</label>
-                    <input id="input-senha-thiago" type="password" autocomplete="current-password" required class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Senha</label>
+                    <input id="input-senha-thiago" type="password" autocomplete="current-password" required class="w-full rounded-xl bg-dark-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-brand-400 focus:outline-none">
                 </div>
                 <p id="erro-login-thiago" class="text-xs text-red-400 hidden">Usuário ou senha inválidos.</p>
-                <button type="submit" class="w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 text-sm uppercase transition">
+                <button type="submit" class="btn-brand w-full rounded-xl font-black py-3 text-sm uppercase tracking-wider">
                     Entrar no Painel
                 </button>
             </form>
@@ -492,38 +740,39 @@
     </div>
 
     <!-- Barra de Edição Rápida do Thiago Rosa -->
-    <div id="painel-edicao-thiago" class="fixed bottom-4 left-4 right-4 z-[998] hidden rounded-2xl bg-slate-900/95 border border-amber-500/50 p-4 text-slate-100 shadow-2xl backdrop-blur-md">
+    <div id="painel-edicao-thiago" class="fixed bottom-4 left-4 right-4 z-[998] hidden rounded-2xl bg-dark-900/95 border border-brand-500/50 p-4 text-slate-100 shadow-2xl backdrop-blur-xl">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-3">
-                <span class="text-xs font-black uppercase px-2.5 py-1 rounded-md bg-amber-500 text-slate-950">Modo Edição Ativo</span>
+                <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-brand-500 text-dark-950">Modo Edição Ativo</span>
                 <label class="flex items-center gap-2 text-xs font-semibold">
                     Cor principal:
                     <input id="cor-destaque-thiago" type="color" value="#f59e0b" class="h-7 w-10 cursor-pointer rounded bg-transparent border-0">
                 </label>
-                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-dark-800 hover:bg-dark-700 border border-white/10 px-3 py-1.5 rounded-lg transition">
                     <span>Trocar Foto Principal</span>
                     <input id="input-foto-perfil-thiago" type="file" accept="image/*" class="hidden">
                 </label>
-                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-dark-800 hover:bg-dark-700 border border-white/10 px-3 py-1.5 rounded-lg transition">
                     <span>Adicionar Foto na Evolução</span>
                     <input id="input-foto-evolucao-thiago" type="file" accept="image/*" class="hidden">
                 </label>
             </div>
 
             <div class="flex items-center gap-2">
-                <button id="btn-salvar-thiago" type="button" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3.5 py-1.5 text-xs uppercase">
+                <button id="btn-salvar-thiago" type="button" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold px-3.5 py-1.5 text-xs uppercase transition">
                     Salvar Alterações
                 </button>
-                <button id="btn-resetar-thiago" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3 py-1.5 text-xs uppercase">
+                <button id="btn-resetar-thiago" type="button" class="rounded-lg bg-dark-800 hover:bg-dark-700 border border-white/10 text-slate-200 font-bold px-3 py-1.5 text-xs uppercase transition">
                     Restaurar Padrão
                 </button>
-                <button id="btn-sair-thiago" type="button" class="rounded-lg bg-red-600/80 hover:bg-red-600 text-white font-bold px-3 py-1.5 text-xs uppercase">
+                <button id="btn-sair-thiago" type="button" class="rounded-lg bg-red-600/85 hover:bg-red-600 text-white font-bold px-3 py-1.5 text-xs uppercase transition">
                     Sair
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Firebase -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
