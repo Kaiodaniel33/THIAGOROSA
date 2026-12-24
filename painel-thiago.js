@@ -1,8 +1,7 @@
 (function () {
     const USUARIO_CORRETO = "Thiago Rosa";
     const SENHA_CORRETA = "Thiago Rosa 2025@#";
-    const COLECAO_DB = "siteConfig";
-    const DOC_DB = "thiagoRosa";
+    const CAMINHO_DB = "siteConfig/thiagoRosa";
 
     const btnAbrir = document.getElementById("btn-abrir-painel-thiago");
     const modalLogin = document.getElementById("modal-login-thiago");
@@ -24,25 +23,33 @@
     const fotosEvolucaoPendentes = [];
 
     function getBlocosEditaveis() {
-        return Array.from(document.querySelectorAll("[data-edit-id]"));
-    }
-
-    function hexParaRgb(hex) {
-        const limpo = hex.replace("#", "");
-        if (limpo.length !== 6) return "245, 158, 11";
-        const r = parseInt(limpo.substring(0, 2), 16);
-        const g = parseInt(limpo.substring(2, 4), 16);
-        const b = parseInt(limpo.substring(4, 6), 16);
-        return `${r}, ${g}, ${b}`;
+        const seletores = [
+            "header h1",
+            "header p",
+            "#metodo h2",
+            "#metodo p",
+            "#evolucao h2",
+            "#evolucao > p",
+            "#depoimentos h2",
+            "#depoimentos > p",
+            "#faq h2"
+        ];
+        return Array.from(document.querySelectorAll(seletores.join(",")));
     }
 
     function aplicarCor(corHex) {
         if (!corHex) return;
-        const root = document.documentElement;
-        root.style.setProperty("--brand-400", corHex);
-        root.style.setProperty("--brand-500", corHex);
-        root.style.setProperty("--brand-600", corHex);
-        root.style.setProperty("--brand-rgb", hexParaRgb(corHex));
+        let styleEl = document.getElementById("estilo-dinamico-thiago");
+        if (!styleEl) {
+            styleEl = document.createElement("style");
+            styleEl.id = "estilo-dinamico-thiago";
+            document.head.appendChild(styleEl);
+        }
+        styleEl.textContent = `
+            .text-brand-400 { color: ${corHex} !important; }
+            .bg-brand-600 { background-color: ${corHex} !important; }
+            .border-brand-500, .border-brand-500\\/30, .border-brand-500\\/80 { border-color: ${corHex} !important; }
+        `;
         if (inputCor) inputCor.value = corHex;
     }
 
@@ -50,47 +57,20 @@
         const grid = document.querySelector("#evolucao .grid");
         if (!grid) return;
 
-        const card = document.createElement("figure");
-        card.className = "gallery-card group card-evolucao-custom";
-        card.setAttribute("data-lightbox", "true");
-
-        const wrap = document.createElement("div");
-        wrap.className = "gallery-img-wrap";
-
-        const img = document.createElement("img");
-        img.src = imgSrc;
-        img.alt = legendaTexto || "Evolução";
-        img.className = "w-full h-auto block group-hover:scale-[1.03] transition-transform duration-500";
-        img.loading = "lazy";
-
-        const zoomHint = document.createElement("span");
-        zoomHint.className = "gallery-zoom-hint";
-        zoomHint.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i>';
-
-        wrap.appendChild(img);
-        wrap.appendChild(zoomHint);
-
-        const figcaption = document.createElement("figcaption");
-        figcaption.className = "gallery-caption";
-
-        const labelSpan = document.createElement("span");
-        labelSpan.className = "flex items-center gap-2 text-white font-semibold text-sm legenda-custom";
-        labelSpan.innerHTML = '<i class="fa-solid fa-fire text-brand-400"></i> ';
-        labelSpan.appendChild(document.createTextNode(legendaTexto || "Nova Evolução"));
-
-        const tagSpan = document.createElement("span");
-        tagSpan.className = "text-[11px] uppercase tracking-wider text-slate-500";
-        tagSpan.textContent = "Evolução";
-
-        figcaption.appendChild(labelSpan);
-        figcaption.appendChild(tagSpan);
-
-        card.appendChild(wrap);
-        card.appendChild(figcaption);
+        const card = document.createElement("div");
+        card.className = "glass-panel p-4 rounded-[2rem] hover:border-brand-500/40 transition-all duration-300 group h-full flex flex-col card-evolucao-custom";
+        card.innerHTML = `
+            <div class="w-full rounded-xl overflow-hidden bg-dark-800 relative shadow-2xl flex-grow flex items-center justify-center">
+                <img src="${imgSrc}" alt="${legendaTexto || "Evolução"}" class="w-full h-auto group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute bottom-3 left-3 right-3 bg-dark-950/80 backdrop-blur-md px-4 py-2 rounded-lg border border-dark-700">
+                    <p class="text-white font-bold text-xs legenda-custom">${legendaTexto || "Evolução"}</p>
+                </div>
+            </div>
+        `;
         grid.appendChild(card);
 
         if (isNova) {
-            fotosEvolucaoPendentes.push({ imgEl: img, dataUrl: imgSrc, legenda: legendaTexto });
+            fotosEvolucaoPendentes.push({ imgEl: card.querySelector("img"), dataUrl: imgSrc, legenda: legendaTexto });
         }
     }
 
@@ -102,36 +82,33 @@
 
     async function enviarImagemStorage(dataUrl, caminhoStorage) {
         const fb = window.thiagoFirebase;
-        const storageRef = fb.ref(fb.storage, caminhoStorage);
+        const storageRef = fb.stRef(fb.storage, caminhoStorage);
         await fb.uploadString(storageRef, dataUrl, "data_url");
         return await fb.getDownloadURL(storageRef);
     }
 
-    async function carregarDoFirestore() {
+    async function carregarDoRealtimeDB() {
         const fb = window.thiagoFirebase;
         if (!fb) return;
 
         try {
-            const docRef = fb.doc(fb.db, COLECAO_DB, DOC_DB);
-            const snap = await fb.getDoc(docRef);
+            const snap = await fb.get(fb.dbRef(fb.db, CAMINHO_DB));
             if (!snap.exists()) return;
 
-            const dados = snap.data();
-            if (!dados || dados.resetado) return;
-
+            const dados = snap.val();
             if (dados.cor) aplicarCor(dados.cor);
 
-            if (dados.textos && typeof dados.textos === "object") {
-                getBlocosEditaveis().forEach((el) => {
-                    const id = el.getAttribute("data-edit-id");
-                    if (id && typeof dados.textos[id] === "string") {
-                        el.innerHTML = dados.textos[id];
+            if (Array.isArray(dados.textos)) {
+                const blocos = getBlocosEditaveis();
+                dados.textos.forEach((html, idx) => {
+                    if (blocos[idx] && typeof html === "string") {
+                        blocos[idx].innerHTML = html;
                     }
                 });
             }
 
             if (dados.fotoPerfilUrl) {
-                const fotoPerfilEl = document.getElementById("foto-perfil-thiago");
+                const fotoPerfilEl = document.querySelector('img[src*="thiagorosa.jpg"]');
                 if (fotoPerfilEl) fotoPerfilEl.src = dados.fotoPerfilUrl;
             }
 
@@ -141,11 +118,11 @@
                 });
             }
         } catch (err) {
-            console.warn("Erro ao carregar do Firestore:", err);
+            console.warn("Erro ao carregar do Realtime Database:", err);
         }
     }
 
-    async function salvarNoFirestore() {
+    async function salvarNoRealtimeDB() {
         const fb = window.thiagoFirebase;
         if (!fb) {
             alert("Firebase ainda não carregou.");
@@ -156,7 +133,7 @@
         btnSalvar.textContent = "Salvando...";
 
         try {
-            const fotoPerfilEl = document.getElementById("foto-perfil-thiago");
+            const fotoPerfilEl = document.querySelector('img[src*="thiagorosa.jpg"]');
             let fotoPerfilUrl = fotoPerfilEl ? fotoPerfilEl.src : null;
 
             if (fotoPerfilPendenteDataUrl) {
@@ -187,31 +164,23 @@
                 const legenda = card.querySelector(".legenda-custom");
                 return {
                     url: img ? img.src : "",
-                    legenda: legenda ? legenda.textContent.trim() : "Evolução"
+                    legenda: legenda ? legenda.textContent : "Evolução"
                 };
             }).filter((item) => item.url);
 
-            const textos = {};
-            getBlocosEditaveis().forEach((el) => {
-                const id = el.getAttribute("data-edit-id");
-                if (id) textos[id] = el.innerHTML;
-            });
-
             const payload = {
                 cor: inputCor ? inputCor.value : "#f59e0b",
-                textos,
+                textos: getBlocosEditaveis().map((el) => el.innerHTML),
                 fotoPerfilUrl,
                 extrasEvolucao,
-                resetado: false,
                 atualizadoEm: new Date().toISOString()
             };
 
-            const docRef = fb.doc(fb.db, COLECAO_DB, DOC_DB);
-            await fb.setDoc(docRef, payload);
-            alert("OK! Alterações salvas no Firebase.");
+            await fb.set(fb.dbRef(fb.db, CAMINHO_DB), payload);
+            alert("OK! Alterações salvas no Realtime Database.");
         } catch (err) {
-            console.error("Erro ao salvar no Firestore:", err);
-            alert("Erro ao salvar: " + (err && err.message ? err.message : "verifique as regras do Firestore."));
+            console.error("Erro ao salvar no Realtime Database:", err);
+            alert("Erro ao salvar: " + (err && err.message ? err.message : "verifique as regras do Realtime Database."));
         } finally {
             btnSalvar.disabled = false;
             btnSalvar.textContent = "Salvar Alterações";
@@ -219,15 +188,17 @@
     }
 
     function ativarModoEdicao(ativo) {
-        getBlocosEditaveis().forEach((el) => {
+        const blocos = getBlocosEditaveis();
+        blocos.forEach((el) => {
             el.contentEditable = ativo ? "true" : "false";
             el.classList.toggle("outline-dashed", ativo);
             el.classList.toggle("outline-1", ativo);
             el.classList.toggle("outline-amber-400/60", ativo);
-            el.classList.toggle("rounded-lg", ativo);
         });
 
-        painel?.classList.toggle("hidden", !ativo);
+        if (painel) {
+            painel.classList.toggle("hidden", !ativo);
+        }
     }
 
     btnAbrir?.addEventListener("click", () => {
@@ -266,7 +237,7 @@
         if (!file) return;
         lerArquivoComoDataUrl(file, (dataUrl) => {
             fotoPerfilPendenteDataUrl = dataUrl;
-            const fotoPerfilEl = document.getElementById("foto-perfil-thiago");
+            const fotoPerfilEl = document.querySelector('img[src*="thiagorosa.jpg"]');
             if (fotoPerfilEl) fotoPerfilEl.src = dataUrl;
         });
     });
@@ -280,15 +251,14 @@
         });
     });
 
-    btnSalvar?.addEventListener("click", salvarNoFirestore);
+    btnSalvar?.addEventListener("click", salvarNoRealtimeDB);
 
     btnResetar?.addEventListener("click", async () => {
         const fb = window.thiagoFirebase;
         if (!fb || !confirm("Deseja realmente restaurar o padrão original?")) return;
         btnResetar.disabled = true;
         try {
-            const docRef = fb.doc(fb.db, COLECAO_DB, DOC_DB);
-            await fb.setDoc(docRef, { resetado: true, atualizadoEm: new Date().toISOString() });
+            await fb.set(fb.dbRef(fb.db, CAMINHO_DB), null);
             alert("OK! Padrão original restaurado.");
             window.location.reload();
         } catch (err) {
@@ -303,8 +273,8 @@
     });
 
     if (window.thiagoFirebase) {
-        carregarDoFirestore();
+        carregarDoRealtimeDB();
     } else {
-        window.addEventListener("thiago-firebase-pronto", carregarDoFirestore, { once: true });
+        window.addEventListener("thiago-firebase-pronto", carregarDoRealtimeDB, { once: true });
     }
 })();
